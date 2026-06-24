@@ -32,7 +32,7 @@ The workstation has been evaluated against the capstone rubrics and is scored at
 
 ## 2. Risk Assessment
 
-* **Data Corruption Risk (Low):** Mitigated by atomic file-writing routines in [storage.py](file:///e:/Capstone%20Project/backend/storage.py) using temporary files and `os.replace` to prevent Windows filesystem lock issues.
+* **Data Corruption Risk (Low):** Mitigated by atomic file-writing routines in [storage.py](./backend/storage.py) using temporary files and `os.replace` to prevent Windows filesystem lock issues.
 * **Concurrent Write Race Conditions (Low):** Mitigated by Python `threading.Lock` concurrency locks to prevent database conflicts.
 * **Invalid Configuration Configurations (Low):** Mitigated by settings validation boundaries on both the frontend and backend.
 * **Memory Leakage (Low):** Mitigated by explicit Chart.js canvas destruction during SPA route switches.

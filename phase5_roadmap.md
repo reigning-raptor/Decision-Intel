@@ -10,7 +10,7 @@
 * **Objective:** Polish user experience, prevent chart memory leaks, and add validation constraints.
 
 ### Task 5.1: Database Schema Validation & Timestamp Support
-* **Target File:** [backend/models.py](file:///e:/Capstone%20Project/backend/models.py)
+* **Target File:** [backend/models.py](./backend/models.py)
 * **Enhancements:**
   * Add a `created_at` timestamp field to the `PlaybookUpdate` model:
     ```python
@@ -22,15 +22,15 @@
         created_at: str = Field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
     ```
   * Update `GET /api/evolution` responses to include this timestamp.
-  * Update [frontend/js/evolution.js](file:///e:/Capstone%20Project/frontend/js/evolution.js) to parse and render this field directly, removing the client-side hardcoded fallback dates.
-* **Target File:** [backend/config.py](file:///e:/Capstone%20Project/backend/config.py)
+  * Update [frontend/js/evolution.js](./frontend/js/evolution.js) to parse and render this field directly, removing the client-side hardcoded fallback dates.
+* **Target File:** [backend/config.py](./backend/config.py)
 * **Enhancements:**
   * Add constraints in the settings update API to ensure that:
     `threshold_verified_occurrences` > `threshold_candidate_occurrences`.
     Raise `ValueError` if the frontend attempts to save invalid configurations.
 
 ### Task 5.2: Memory Leak Protections & Canvas Destruction
-* **Target File:** [frontend/js/charts.js](file:///e:/Capstone%20Project/frontend/js/charts.js)
+* **Target File:** [frontend/js/charts.js](./frontend/js/charts.js)
 * **Enhancements:**
   * Add an explicit cleanup function `destroyDashboardCharts()`:
     ```javascript
@@ -43,12 +43,12 @@
       });
     }
     ```
-* **Target File:** [frontend/js/router.js](file:///e:/Capstone%20Project/frontend/js/router.js)
+* **Target File:** [frontend/js/router.js](./frontend/js/router.js)
 * **Enhancements:**
   * Update `renderView(viewName)` to call `destroyDashboardCharts()` before rendering a new view, preventing canvas memory leaks during route changes.
 
 ### Task 5.3: Visual Drag-and-Drop for Hypotheses Kanban
-* **Target File:** [frontend/js/hypotheses.js](file:///e:/Capstone%20Project/frontend/js/hypotheses.js)
+* **Target File:** [frontend/js/hypotheses.js](./frontend/js/hypotheses.js)
 * **Enhancements:**
   * Implement HTML5 drag-and-drop event handlers (`dragstart`, `dragover`, `drop`).
   * Add `draggable="true"` to hypothesis cards in the HTML.

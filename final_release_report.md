@@ -26,16 +26,16 @@ The Decision Intelligence Workstation is designed with a decoupled Single Page A
 ```
 
 ### Frontend Architecture
-* **Single Page Application:** SPA routing is implemented in [router.js](file:///e:/Capstone%20Project/frontend/js/router.js) via active hash/view-state changes, enabling page swaps without full reload.
-* **Central Store:** Global state is maintained in [state.js](file:///e:/Capstone%20Project/frontend/js/state.js) using the publish/subscribe pattern to synchronize components.
-* **UI Modules:** Responsive, workstation-oriented pages styled with vanilla CSS (e.g., [knowledge.css](file:///e:/Capstone%20Project/frontend/css/knowledge.css) and [pipeline.css](file:///e:/Capstone%20Project/frontend/css/pipeline.css)).
-* **Memory Management:** Memory leaks are prevented by explicitly destroying Chart.js instances in [charts.js](file:///e:/Capstone%20Project/frontend/js/charts.js) during route changes.
-* **Contract Resiliency:** [trade_pipeline.js](file:///e:/Capstone%20Project/frontend/js/trade_pipeline.js) is hardened using optional chaining (`response.pipeline_meta?.classifier`) and regex log-parsing fallback routines. If `pipeline_meta` is omitted by the backend, the frontend successfully extracts expectancies, occurrences, status transitions, and version bumps from `execution_logs` and `trade_analysis` without throwing runtime errors.
+* **Single Page Application:** SPA routing is implemented in [router.js](./frontend/js/router.js) via active hash/view-state changes, enabling page swaps without full reload.
+* **Central Store:** Global state is maintained in [state.js](./frontend/js/state.js) using the publish/subscribe pattern to synchronize components.
+* **UI Modules:** Responsive, workstation-oriented pages styled with vanilla CSS (e.g., [knowledge.css](./frontend/css/knowledge.css) and [pipeline.css](./frontend/css/pipeline.css)).
+* **Memory Management:** Memory leaks are prevented by explicitly destroying Chart.js instances in [charts.js](./frontend/js/charts.js) during route changes.
+* **Contract Resiliency:** [trade_pipeline.js](./frontend/js/trade_pipeline.js) is hardened using optional chaining (`response.pipeline_meta?.classifier`) and regex log-parsing fallback routines. If `pipeline_meta` is omitted by the backend, the frontend successfully extracts expectancies, occurrences, status transitions, and version bumps from `execution_logs` and `trade_analysis` without throwing runtime errors.
 
 ### Backend Architecture
 * **FastAPI Service:** Handles API routes, serves JSON configurations, and orchestrates the multi-agent pipeline.
-* **Data Schemas:** Enforced strictly via Pydantic in [models.py](file:///e:/Capstone%20Project/backend/models.py).
-* **Storage Engine:** [storage.py](file:///e:/Capstone%20Project/backend/storage.py) uses atomic write transactions (via temporary file swap and OS replacement) and thread locks to protect against concurrent file writes on Windows.
+* **Data Schemas:** Enforced strictly via Pydantic in [models.py](./backend/models.py).
+* **Storage Engine:** [storage.py](./backend/storage.py) uses atomic write transactions (via temporary file swap and OS replacement) and thread locks to protect against concurrent file writes on Windows.
 * **Boundary Validation & Rollbacks:** Settings updates are validated on their hypothetical resulting state and rejected atomically on failure to prevent partial settings updates.
 
 ---
@@ -111,7 +111,7 @@ The workstation features a closed-loop multi-agent pipeline:
 
 ### Submission Action Checklist
 1. Deploy with `docker-compose` to package the FastAPI service and frontend HTTP server.
-2. Record a 3-minute video using the script in [demo_script.md](file:///e:/Capstone%20Project/demo_script.md).
+2. Record a 3-minute video using the script in [demo_script.md](./demo_script.md).
 3. Include the comprehensive release reports, judging guides, and roadmaps in the submission package.
 
 ---

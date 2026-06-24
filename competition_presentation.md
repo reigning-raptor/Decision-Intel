@@ -55,7 +55,7 @@ This document details the structure, visual designs, talking points, and speaker
 
 ### Slide 5: Core Software Engineering Hardening
 * **Slide Title:** Production-Grade Hardening and Thread Safety
-* **Visual Recommendations:** Code snippet callouts highlighting the atomic temporary file replace block from [storage.py](file:///e:/Capstone%20Project/backend/storage.py) and the validation boundaries check block from [config.py](file:///e:/Capstone%20Project/backend/config.py).
+* **Visual Recommendations:** Code snippet callouts highlighting the atomic temporary file replace block from [storage.py](./backend/storage.py) and the validation boundaries check block from [config.py](./backend/config.py).
 * **Key Talking Points:**
   * **Thread Concurrency Locks:** Prevent database race conditions.
   * **Atomic File Swaps:** Protect against file locking errors.

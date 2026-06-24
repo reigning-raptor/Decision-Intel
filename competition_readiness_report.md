@@ -13,16 +13,16 @@ The workstation has been designed to meet the strict rubrics of the Kaggle Capst
 ### Pillar 1: Software Engineering Rigor
 * **Score: 94/100**
 * **Evidence & Proof:**
-  * Clean, type-hinted code with strict Pydantic schema enforcement in [models.py](file:///e:/Capstone%20Project/backend/models.py).
+  * Clean, type-hinted code with strict Pydantic schema enforcement in [models.py](./backend/models.py).
   * 36/36 automated E2E tests passing.
   * Thread-safe concurrency protections using Python `threading.Lock` to prevent database race conditions on multi-user writes.
-  * Atomic file-writing routines in [storage.py](file:///e:/Capstone%20Project/backend/storage.py) using temporary files and `os.replace` to prevent Windows OS file lock issues.
-  * Robust, environment-aware configuration manager in [config.py](file:///e:/Capstone%20Project/backend/config.py) with customized case-insensitive boolean parser `parse_bool`.
+  * Atomic file-writing routines in [storage.py](./backend/storage.py) using temporary files and `os.replace` to prevent Windows OS file lock issues.
+  * Robust, environment-aware configuration manager in [config.py](./backend/config.py) with customized case-insensitive boolean parser `parse_bool`.
 
 ### Pillar 2: Agentic Autonomy & Loop Orchestration
 * **Score: 95/100**
 * **Evidence & Proof:**
-  * Multi-agent execution loop in [app.py](file:///e:/Capstone%20Project/backend/app.py#L113-L277) showing an observation entry processed by four cooperating agents.
+  * Multi-agent execution loop in [app.py](./backend/app.py#L113-L277) showing an observation entry processed by four cooperating agents.
   * Agent 1 (Pattern Classification Agent) analyzes natural language observation notes using keyword matching heuristics or Gemini models.
   * Agent 2 (Insight Discovery Agent) computes rolling win rates and statistical expectancy.
   * Agent 3 (Knowledge Builder Agent) evaluates promotion thresholds and creates or refines rulesets.

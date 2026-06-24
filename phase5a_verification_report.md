@@ -16,7 +16,7 @@ Specifically, the following elements were validated:
 3. **Atomic Settings Rollback:** When validation fails, the settings are rejected in their entirety. No partial updates are saved to class variables or written to `settings.json`.
 4. **Settings UI Validation:** The frontend settings page validates input forms client-side and prevents API submission if candidate thresholds exceed verified thresholds or if values are non-positive.
 5. **Chart Lifecycle Memory Cleanup:** Chart.js active canvas instances are explicitly destroyed via a central `destroyDashboardCharts()` module on route switches to prevent canvas overlap and memory leaks.
-6. **API Contract Resiliency (Frontend Hardening):** Added optional chaining and log-parsing fallback routines to [trade_pipeline.js](file:///e:/Capstone%20Project/frontend/js/trade_pipeline.js) to handle responses that omit the `pipeline_meta` object. The sequencer now parses metrics and state transitions from raw terminal logs, extracts classification details from `trade_analysis`, and renders `"Execution metadata unavailable"` for execution durations without raising runtime console errors.
+6. **API Contract Resiliency (Frontend Hardening):** Added optional chaining and log-parsing fallback routines to [trade_pipeline.js](./frontend/js/trade_pipeline.js) to handle responses that omit the `pipeline_meta` object. The sequencer now parses metrics and state transitions from raw terminal logs, extracts classification details from `trade_analysis`, and renders `"Execution metadata unavailable"` for execution durations without raising runtime console errors.
 
 ---
 
