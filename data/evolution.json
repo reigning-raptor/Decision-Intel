@@ -1,0 +1,40 @@
+[
+    {
+        "version": "v1.0.0",
+        "changes": [
+            "Initial knowledge base initialization",
+            "Added Momentum Continuation and Trend Reversal as Draft patterns"
+        ],
+        "rationale": "System baseline created using historic decision observations.",
+        "supporting_evidence": "Conceptual designs based on systematic pattern recognition and domain expertise.",
+        "created_at": "2026-06-21T18:00:00Z"
+    },
+    {
+        "version": "v1.0.1",
+        "changes": [
+            "Added Consolidation Breakout as a Draft pattern ruleset"
+        ],
+        "rationale": "Consolidation breakouts offer high-multiple outcomes and have been added to track evidence.",
+        "supporting_evidence": "Logged Observation 09 showing a Consolidation Breakout outcome of +3.0R.",
+        "created_at": "2026-06-22T19:40:00Z"
+    },
+    {
+        "version": "v1.1.0",
+        "changes": [
+            "Promoted Momentum Continuation to Verified",
+            "Added position sizing reduction rule for large signal events"
+        ],
+        "rationale": "Momentum Continuation has accumulated 5 occurrences, achieving a positive expectancy of +1.40R.",
+        "supporting_evidence": "5 logged observations: 4 wins (Avg R +2.0) and 1 loss (Avg R -1.0). Win rate: 80%.",
+        "created_at": "2026-06-23T22:30:00Z"
+    },
+    {
+        "version": "v1.2.0",
+        "changes": [
+            "Added new setup 'Support Confirmation' as Draft"
+        ],
+        "rationale": "Discovered new setup pattern 'Support Confirmation' from trade history.",
+        "supporting_evidence": "Seeded from first trade examples: ['trade_10']",
+        "created_at": "2026-06-24T11:34:26.686563Z"
+    }
+]

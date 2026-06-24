@@ -1,0 +1,142 @@
+[
+    {
+        "setup_name": "Momentum Continuation",
+        "description": "A second attempt to enter in the direction of a positive trend. Statistically represents high probability institutional re-entry after a structured pullback.",
+        "status": "Verified",
+        "market_conditions": [
+            "Strong Positive Trend",
+            "Decision variable trading above key support",
+            "Clearly defined higher highs and higher lows"
+        ],
+        "entry_rules": [
+            "Wait for a pullback to form two distinct legs down (first and second leg).",
+            "Place an entry order above the high of the signal bar that completes the second leg."
+        ],
+        "exit_rules": [
+            "Take profit at 2R target.",
+            "Exit immediately if a strong negative trend bar closes against the position."
+        ],
+        "risk_management_rules": [
+            "Place stop loss below the signal bar low.",
+            "Reduce risk sizing by 50% if the signal bar is exceptionally large."
+        ],
+        "examples": [
+            "trade_01",
+            "trade_02",
+            "trade_03",
+            "trade_04",
+            "trade_05",
+            "trade_4b2d447e"
+        ],
+        "metrics": {
+            "occurrence_count": 6,
+            "win_rate": 0.83,
+            "average_win_r": 2.0,
+            "average_loss_r": 1.0,
+            "expectancy": 1.49,
+            "confidence_score": 89.8,
+            "confidence_level": "Very High",
+            "last_observed_date": "2026-06-23T22:30:00Z"
+        }
+    },
+    {
+        "setup_name": "Trend Reversal",
+        "description": "A second attempt to reverse a move during a negative trend or at stable range resistance.",
+        "status": "Candidate",
+        "market_conditions": [
+            "Negative Trend or Stable Range Resistance",
+            "Decision variable below key resistance"
+        ],
+        "entry_rules": [
+            "Wait for a pullback leg up in a negative trend or range high.",
+            "Identify the second leg attempts (first and second reversal legs).",
+            "Place an entry order below the second-leg signal bar low."
+        ],
+        "exit_rules": [
+            "Take profit at 1.5R target or range support.",
+            "Exit if strong positive reversal bar occurs."
+        ],
+        "risk_management_rules": [
+            "Place stop loss above the signal bar high."
+        ],
+        "examples": [
+            "trade_06",
+            "trade_07",
+            "trade_08"
+        ],
+        "metrics": {
+            "occurrence_count": 3,
+            "win_rate": 0.67,
+            "average_win_r": 1.65,
+            "average_loss_r": 1.2,
+            "expectancy": 0.71,
+            "confidence_score": 44.2,
+            "confidence_level": "Medium",
+            "last_observed_date": "2026-06-23T22:30:00Z"
+        }
+    },
+    {
+        "setup_name": "Consolidation Breakout",
+        "description": "A three-push correction during a positive trend, signaling a high reward-to-risk resumption point after exhaustion.",
+        "status": "Draft",
+        "market_conditions": [
+            "Transitional Environment or Strong Positive Trend"
+        ],
+        "entry_rules": [
+            "Identify a pullback containing 3 distinct downward pushes.",
+            "Wait for a positive reversal bar to form near support.",
+            "Enter above the positive reversal bar high."
+        ],
+        "exit_rules": [
+            "Aim for target at prior resistance (typically 3R+)."
+        ],
+        "risk_management_rules": [
+            "Place stop loss below the consolidation extreme low."
+        ],
+        "examples": [
+            "trade_09"
+        ],
+        "metrics": {
+            "occurrence_count": 1,
+            "win_rate": 1.0,
+            "average_win_r": 3.0,
+            "average_loss_r": 0.0,
+            "expectancy": 3.0,
+            "confidence_score": 70.0,
+            "confidence_level": "High",
+            "last_observed_date": "2026-06-23T22:30:00Z"
+        }
+    },
+    {
+        "setup_name": "Support Confirmation",
+        "description": "Entering a trade on a test of a prior breakout point, confirming that resistance has turned into support (or vice-versa).",
+        "status": "Draft",
+        "market_conditions": [
+            "Active Trend breakout or Stable Range breakout"
+        ],
+        "entry_rules": [
+            "Wait for a strong breakout of a key level (e.g. range high).",
+            "Wait for a minor pullback that tests the broken level.",
+            "Enter on a reversal signal showing rejection of the breakout point."
+        ],
+        "exit_rules": [
+            "Aim for a minimum of 1.5R profit target."
+        ],
+        "risk_management_rules": [
+            "Place stop loss beyond the reversal extreme."
+        ],
+        "examples": [
+            "trade_10"
+        ],
+        "metrics": {
+            "occurrence_count": 1,
+            "win_rate": 1.0,
+            "average_win_r": 1.2,
+            "average_loss_r": 0.0,
+            "expectancy": 1.2,
+            "confidence_score": 34.0,
+            "confidence_level": "Low",
+            "last_observed_date": "2026-06-23T22:30:00Z"
+        }
+    }
+]

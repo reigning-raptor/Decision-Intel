@@ -1,0 +1,52 @@
+[
+    {
+        "pattern_name": "Momentum Continuation",
+        "pattern_category": "Setup",
+        "occurrences": 6,
+        "win_rate": 0.83,
+        "average_win_r": 2.0,
+        "average_loss_r": 1.0,
+        "expectancy": 1.49,
+        "impact_type": "Profitable"
+    },
+    {
+        "pattern_name": "Trend Reversal",
+        "pattern_category": "Setup",
+        "occurrences": 3,
+        "win_rate": 0.67,
+        "average_win_r": 1.65,
+        "average_loss_r": 1.2,
+        "expectancy": 0.71,
+        "impact_type": "Profitable"
+    },
+    {
+        "pattern_name": "Reversed against strong positive trend breakout",
+        "pattern_category": "Mistake",
+        "occurrences": 1,
+        "win_rate": 0.0,
+        "average_win_r": 0.0,
+        "average_loss_r": 1.2,
+        "expectancy": -1.2,
+        "impact_type": "Unprofitable"
+    },
+    {
+        "pattern_name": "Consolidation Breakout",
+        "pattern_category": "Setup",
+        "occurrences": 1,
+        "win_rate": 1.0,
+        "average_win_r": 3.0,
+        "average_loss_r": 0.0,
+        "expectancy": 3.0,
+        "impact_type": "Unprofitable"
+    },
+    {
+        "pattern_name": "Support Confirmation",
+        "pattern_category": "Setup",
+        "occurrences": 1,
+        "win_rate": 1.0,
+        "average_win_r": 1.2,
+        "average_loss_r": 0.0,
+        "expectancy": 1.2,
+        "impact_type": "Unprofitable"
+    }
+]

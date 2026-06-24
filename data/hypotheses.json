@@ -1,0 +1,32 @@
+[
+    {
+        "id": "hyp_01",
+        "observation": "Noticed that momentum entries on instruments show significantly higher success rates when their specific sector has positive relative performance (RP) against the benchmark.",
+        "theme": "Relative Performance Filter",
+        "hypothesis_text": "Momentum continuation patterns have higher success rates when the sector has a higher relative performance index than the benchmark.",
+        "status": "Hypothesis",
+        "evidence_count": 0,
+        "created_at": "2026-06-23T22:00:00Z",
+        "updated_at": "2026-06-23T22:00:00Z"
+    },
+    {
+        "id": "hyp_02",
+        "observation": "Entering momentum continuation orders during tight, low-volume stable ranges leads to consecutive failures, as pattern completions usually fail on first attempt.",
+        "theme": "Stable Range Pattern Failures",
+        "hypothesis_text": "Second-entry continuation patterns (Momentum Continuation / Trend Reversal) fail when the system is in a tight stable range.",
+        "status": "Hypothesis",
+        "evidence_count": 0,
+        "created_at": "2026-06-23T22:15:00Z",
+        "updated_at": "2026-06-23T22:15:00Z"
+    },
+    {
+        "id": "hyp_03",
+        "observation": "Attempting to trade against the first pullback after a very strong negative trend breakout leads to immediate stop-outs.",
+        "theme": "Strong Trend Pullback Risk",
+        "hypothesis_text": "Entering counter-trend after strong negative trend breakouts results in high failure rates.",
+        "status": "Hypothesis",
+        "evidence_count": 0,
+        "created_at": "2026-06-23T22:20:00Z",
+        "updated_at": "2026-06-23T22:20:00Z"
+    }
+]

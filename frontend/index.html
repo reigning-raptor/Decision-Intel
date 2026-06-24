@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decision Intelligence Platform</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/pipeline.css">
+  <link rel="stylesheet" href="css/knowledge.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-primary);">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          Decision Intel
+        </h2>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#" data-view="dashboard">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="9"/>
+                <rect x="14" y="3" width="7" height="5"/>
+                <rect x="14" y="12" width="7" height="9"/>
+                <rect x="3" y="16" width="7" height="5"/>
+              </svg>
+              Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" data-view="trades">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9M3 20v-8a2 2 0 0 1 2-2h4l2-3h4l2 3h4a2 2 0 0 1 2 2v8"/>
+                <path d="M5 20V14a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v6"/>
+              </svg>
+              Log Observation
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" data-view="playbook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+              Knowledge Base
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" data-view="hypotheses">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+              </svg>
+              Research Center
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" data-view="evolution">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              Knowledge Evolution
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" data-view="practice">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+              Continuous Improvement
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" data-view="settings">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              Settings
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Viewport -->
+    <main class="main-viewport">
+      
+      <!-- Top Status Bar -->
+      <header class="top-bar">
+        <div class="top-bar-title">
+          <h1 id="view-title">Dashboard</h1>
+        </div>
+        <div class="top-bar-status">
+          <div class="status-indicator">
+            <span class="status-dot"></span>
+            <span>Agent Server: ONLINE</span>
+          </div>
+          <div class="version-badge" id="version-display">v1.1.0</div>
+        </div>
+      </header>
+
+      <!-- Main Content Container -->
+      <div class="content-area">
+        
+        <!-- Global Alert Error Banner -->
+        <div class="error-banner" id="error-banner" style="display: none;">
+          <span id="error-text">Network Error: Server Unreachable</span>
+          <button class="error-close-btn" id="close-error-btn">&times;</button>
+        </div>
+
+        <!-- 1. Dashboard Page View -->
+        <section class="page-view" id="dashboard-view">
+          <!-- Loading skeleton state -->
+          <div class="dashboard-skeleton" id="dashboard-skeleton">
+            <div class="skeleton-grid">
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+            </div>
+            <div class="skeleton-charts">
+              <div class="skeleton-chart-card"></div>
+              <div class="skeleton-chart-card"></div>
+            </div>
+          </div>
+
+          <!-- Error / Retry Container -->
+          <div class="dashboard-error-container" id="dashboard-error-container" style="display: none;">
+            <span class="error-msg-icon">⚠️</span>
+            <h3>Failed to Load Dashboard Data</h3>
+            <p>Please check your connection to the Agent Server and try again.</p>
+            <button class="btn btn-primary" id="dashboard-retry-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              Retry
+            </button>
+          </div>
+
+          <!-- Live dashboard content -->
+          <div class="dashboard-content" id="dashboard-content" style="display: none;">
+            <!-- Core KPIs -->
+            <div class="stat-grid">
+              <div class="stat-card">
+                <span class="stat-label">Total Observations</span>
+                <span class="stat-value" id="dashboard-total-trades">-</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Total Patterns</span>
+                <span class="stat-value" id="dashboard-total-setups">-</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Verified Patterns</span>
+                <span class="stat-value" id="dashboard-verified-setups" style="color: var(--color-success);">-</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Candidate Patterns</span>
+                <span class="stat-value" id="dashboard-candidate-setups" style="color: var(--color-warning);">-</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Active Hypotheses</span>
+                <span class="stat-value" id="dashboard-hypotheses">-</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Current Version</span>
+                <span class="stat-value" id="dashboard-version" style="color: var(--color-primary);">-</span>
+              </div>
+            </div>
+
+            <!-- Advanced KPIs -->
+            <div class="stat-grid advanced-stats">
+              <div class="stat-card">
+                <span class="stat-label">Average Expectancy</span>
+                <span class="stat-value" id="dashboard-avg-expectancy">-</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Average Success Rate</span>
+                <span class="stat-value" id="dashboard-avg-winrate">-</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Best Pattern</span>
+                <span class="stat-value" id="dashboard-best-setup" style="font-size: 1.15rem; color: var(--color-success); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--weight-bold);">-</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Highest Risk Pattern</span>
+                <span class="stat-value" id="dashboard-largest-mistake" style="font-size: 1.15rem; color: var(--color-error); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--weight-bold);">-</span>
+              </div>
+            </div>
+
+            <!-- Dashboard Analytics section -->
+            <div class="dashboard-grid">
+              <!-- Charts section -->
+              <div class="dashboard-col charts-col">
+                <div class="card chart-card">
+                  <div class="card-title">Pattern Ingestion Frequencies</div>
+                  <div class="chart-container">
+                    <canvas id="frequencyChart"></canvas>
+                  </div>
+                </div>
+                <div class="card chart-card">
+                  <div class="card-title">Success Rate by Pattern Type</div>
+                  <div class="chart-container">
+                    <canvas id="winRateChart"></canvas>
+                  </div>
+                </div>
+                <div class="card chart-card">
+                  <div class="card-title">Statistical Expectancy by Pattern</div>
+                  <div class="chart-container">
+                    <canvas id="expectancyChart"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Activity Feed column -->
+              <div class="dashboard-col feed-col">
+                <div class="card feed-card">
+                  <div class="card-title">Recent Agent Activity</div>
+                  
+                  <div id="dashboard-feed-empty" class="feed-empty-state" style="display: none;">
+                    <span>🔔</span>
+                    <p>No recent agent activities logged.</p>
+                  </div>
+                  
+                  <ul class="feed-list" id="dashboard-feed-list">
+                    <!-- Dynamic feed items injected here -->
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Log Observation Page View -->
+        <section class="page-view" id="trades-view">
+          <div class="pipeline-workstation">
+            <div class="pipeline-grid">
+              
+              <!-- Left Column: Observation Ingestion Form -->
+              <div class="form-panel">
+                <div class="form-header">
+                  <h3>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-primary);">
+                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                      <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </svg>
+                    Observation Ingestion
+                  </h3>
+                </div>
+                
+                <form id="trade-ingestion-form">
+                  <div class="form-group">
+                    <label class="form-label" for="journal-input">Observation Logs</label>
+                    <textarea class="form-control" id="journal-input" placeholder="e.g., Strong positive trend. Momentum continuation at support bounce. Waited for verification and entered above signal high." required></textarea>
+                    <div class="char-counter-container">
+                      <span class="char-counter-text" id="char-counter">0 characters</span>
+                      <span class="char-counter-text" id="char-warning" style="display: none; color: var(--color-warning);">Min 20 characters recommended</span>
+                    </div>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label class="form-label" for="r-multiple-input">Execution R-Multiple</label>
+                    <input class="form-control" type="number" step="0.1" id="r-multiple-input" placeholder="e.g., 2.0" required>
+                  </div>
+                  
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submit-trade-btn">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                      </svg>
+                      Execute Pipeline
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="reset-trade-form-btn">
+                      Reset Form
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Right Column: Live Agent Collaboration Pipeline -->
+              <div class="pipeline-execution-area">
+                <div class="pipeline-header">
+                  <div class="pipeline-header-top">
+                    <div class="pipeline-title">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-primary);">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                      </svg>
+                      Multi-Agent Pipeline Monitoring
+                    </div>
+                    <div class="pipeline-status-badge idle" id="pipeline-status-badge">Idle</div>
+                  </div>
+                  <div class="pipeline-progress-track">
+                    <div class="pipeline-progress-bar" id="pipeline-progress-bar"></div>
+                  </div>
+                </div>
+
+                <div class="agent-steps">
+                  
+                  <!-- Step 1: Pattern Classification Agent -->
+                  <div class="agent-card waiting" id="agent-card-classifier">
+                    <div class="agent-card-header" id="header-classifier">
+                      <div class="agent-info">
+                        <div class="agent-indicator">1</div>
+                        <div class="agent-name-role">
+                          <span class="agent-name">Pattern Classification Agent</span>
+                          <span class="agent-role">Decision Structural Classifier</span>
+                        </div>
+                      </div>
+                      <div class="agent-meta-status">
+                        <span class="agent-duration" id="agent-dur-classifier">-- ms</span>
+                        <span class="agent-state-txt">Waiting</span>
+                        <svg class="arrow-toggle" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                      </div>
+                    </div>
+                    <div class="agent-card-details">
+                      <div class="detail-grid">
+                        <div class="detail-item">
+                          <span class="detail-label">Pattern Type</span>
+                          <span class="detail-value highlight" id="agent-out-setup-type">--</span>
+                        </div>
+                        <div class="detail-item">
+                          <span class="detail-label">Market Structure</span>
+                          <span class="detail-value" id="agent-out-market-structure">--</span>
+                        </div>
+                        <div class="detail-item">
+                          <span class="detail-label">Confidence Score</span>
+                          <span class="detail-value" id="agent-out-classifier-confidence">--</span>
+                        </div>
+                      </div>
+                      <div class="detail-item" style="margin-top: 8px;">
+                        <span class="detail-label">Confidence Meter</span>
+                        <span class="confidence-bar-visual" id="agent-out-classifier-bar">░░░░░░░░░░ 0%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Step 2: Insight Discovery Agent -->
+                  <div class="agent-card waiting" id="agent-card-discovery">
+                    <div class="agent-card-header" id="header-discovery">
+                      <div class="agent-info">
+                        <div class="agent-indicator">2</div>
+                        <div class="agent-name-role">
+                          <span class="agent-name">Insight Discovery Agent</span>
+                          <span class="agent-role">Statistical Expectancy Optimizer</span>
+                        </div>
+                      </div>
+                      <div class="agent-meta-status">
+                        <span class="agent-duration" id="agent-dur-discovery">-- ms</span>
+                        <span class="agent-state-txt">Waiting</span>
+                        <svg class="arrow-toggle" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                      </div>
+                    </div>
+                    <div class="agent-card-details">
+                      <div class="detail-grid">
+                        <div class="detail-item">
+                          <span class="detail-label">Occurrences Count</span>
+                          <span class="detail-value" id="agent-out-occurrences">--</span>
+                        </div>
+                        <div class="detail-item">
+                          <span class="detail-label">Win Rate</span>
+                          <span class="detail-value" id="agent-out-winrate">--</span>
+                        </div>
+                        <div class="detail-item">
+                          <span class="detail-label">Win/Loss Avg R</span>
+                          <span class="detail-value" id="agent-out-win-loss-r">--</span>
+                        </div>
+                        <div class="detail-item">
+                          <span class="detail-label">Statistical Expectancy</span>
+                          <span class="detail-value highlight" id="agent-out-expectancy">--</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Step 3: Knowledge Builder Agent -->
+                  <div class="agent-card waiting" id="agent-card-builder">
+                    <div class="agent-card-header" id="header-builder">
+                      <div class="agent-info">
+                        <div class="agent-indicator">3</div>
+                        <div class="agent-name-role">
+                          <span class="agent-name">Knowledge Builder Agent</span>
+                          <span class="agent-role">Pattern Promotion Rules Generator</span>
+                        </div>
+                      </div>
+                      <div class="agent-meta-status">
+                        <span class="agent-duration" id="agent-dur-builder">-- ms</span>
+                        <span class="agent-state-txt">Waiting</span>
+                        <svg class="arrow-toggle" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                      </div>
+                    </div>
+                    <div class="agent-card-details">
+                      <div class="detail-grid">
+                        <div class="detail-item">
+                          <span class="detail-label">Old Status</span>
+                          <span class="detail-value" id="agent-out-old-status">--</span>
+                        </div>
+                        <div class="detail-item">
+                          <span class="detail-label">New Status</span>
+                          <span class="detail-value success" id="agent-out-new-status">--</span>
+                        </div>
+                        <div class="detail-item">
+                          <span class="detail-label">Ruleset Confidence Score</span>
+                          <span class="detail-value highlight" id="agent-out-builder-score">--</span>
+                        </div>
+                        <div class="detail-item">
+                          <span class="detail-label">Confidence Level</span>
+                          <span class="detail-value" id="agent-out-builder-level">--</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Step 4: Knowledge Evolution Agent -->
+                  <div class="agent-card waiting" id="agent-card-evolution">
+                    <div class="agent-card-header" id="header-evolution">
+                      <div class="agent-info">
+                        <div class="agent-indicator">4</div>
+                        <div class="agent-name-role">
+                          <span class="agent-name">Knowledge Evolution Agent</span>
+                          <span class="agent-role">Knowledge Version Controller</span>
+                        </div>
+                      </div>
+                      <div class="agent-meta-status">
+                        <span class="agent-duration" id="agent-dur-evolution">-- ms</span>
+                        <span class="agent-state-txt">Waiting</span>
+                        <svg class="arrow-toggle" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                      </div>
+                    </div>
+                    <div class="agent-card-details">
+                      <div class="detail-grid">
+                        <div class="detail-item">
+                          <span class="detail-label">Old Knowledge Version</span>
+                          <span class="detail-value" id="agent-out-old-version">--</span>
+                        </div>
+                        <div class="detail-item">
+                          <span class="detail-label">New Knowledge Version</span>
+                          <span class="detail-value highlight" id="agent-out-new-version">--</span>
+                        </div>
+                        <div class="detail-item">
+                          <span class="detail-label">Version Bump Occurred</span>
+                          <span class="detail-value" id="agent-out-bumped">--</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- Final Ingestion Card (Hidden until finished) -->
+                <div class="completion-summary-card" id="completion-summary-card" style="display: none;">
+                  <div class="completion-header">
+                    <div class="completion-icon">✔</div>
+                    <div class="completion-title">Pipeline Execution Succeeded</div>
+                  </div>
+                  <div class="completion-body">
+                    Observations successfully ingested and classified. The multi-agent pipeline analyzed the decision structure, recalculated statistical expectancy, applied pattern promotion validation rules, and committed the changes to the knowledge base.
+                  </div>
+                  <div class="completion-details-grid">
+                    <div class="completion-detail-item">
+                      <span class="completion-detail-label">Assigned Observation ID</span>
+                      <span class="completion-detail-value highlight-blue" id="summary-trade-id">--</span>
+                    </div>
+                    <div class="completion-detail-item">
+                      <span class="completion-detail-label">Pattern Status Transition</span>
+                      <span class="completion-detail-value highlight-green" id="summary-status-transition">--</span>
+                    </div>
+                    <div class="completion-detail-item">
+                      <span class="completion-detail-label">New Knowledge Version</span>
+                      <span class="completion-detail-value highlight-blue" id="summary-playbook-version">--</span>
+                    </div>
+                    <div class="completion-detail-item">
+                      <span class="completion-detail-label">Total Execution Time</span>
+                      <span class="completion-detail-value" id="summary-execution-time">-- ms</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Bottom Section: Execution Logs & Knowledge Base Impact Summary -->
+            <div class="pipeline-bottom-row">
+              
+              <!-- Chronology / Terminal Logs -->
+              <div class="terminal-card">
+                <div class="terminal-header">
+                  <div class="terminal-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+                      <polyline points="4 17 10 11 4 5"/>
+                      <line x1="12" y1="19" x2="20" y2="19"/>
+                    </svg>
+                    Live Agent Orchestration Console
+                  </div>
+                  <div class="terminal-controls">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                  </div>
+                </div>
+                <div class="terminal-body" id="pipeline-terminal-body">
+                  <div class="terminal-line timestamp">[System Idle] Awaiting observation log input...</div>
+                </div>
+              </div>
+
+              <!-- Knowledge Base Impact Summary Table -->
+              <div class="card" style="margin-bottom: 0;">
+                <div class="card-title" style="margin-bottom: 8px;">Knowledge Base Impact Summary</div>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">
+                  Comparison of the pattern parameters before and after processing this observation.
+                </p>
+                <div class="impact-table-container">
+                  <table class="impact-table">
+                    <thead>
+                      <tr>
+                        <th>Metric Parameter</th>
+                        <th>Pre-Submission Cache</th>
+                        <th></th>
+                        <th>Post-Submission Value</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Pattern Status</td>
+                        <td id="impact-status-old" class="impact-value-old">--</td>
+                        <td><span class="change-arrow">➔</span></td>
+                        <td id="impact-status-new" class="impact-value-new">--</td>
+                      </tr>
+                      <tr>
+                        <td>Occurrences Count</td>
+                        <td id="impact-count-old" class="impact-value-old">--</td>
+                        <td><span class="change-arrow">➔</span></td>
+                        <td id="impact-count-new" class="impact-value-new">--</td>
+                      </tr>
+                      <tr>
+                        <td>Success Rate</td>
+                        <td id="impact-win-old" class="impact-value-old">--</td>
+                        <td><span class="change-arrow">➔</span></td>
+                        <td id="impact-win-new" class="impact-value-new">--</td>
+                      </tr>
+                      <tr>
+                        <td>Statistical Expectancy</td>
+                        <td id="impact-expectancy-old" class="impact-value-old">--</td>
+                        <td><span class="change-arrow">➔</span></td>
+                        <td id="impact-expectancy-new" class="impact-value-new">--</td>
+                      </tr>
+                      <tr>
+                        <td>Knowledge Version</td>
+                        <td id="impact-version-old" class="impact-value-old">--</td>
+                        <td><span class="change-arrow">➔</span></td>
+                        <td id="impact-version-new" class="impact-value-new">--</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Knowledge Base Page View -->
+        <section class="page-view" id="playbook-view">
+          <!-- Global Intelligence Header -->
+          <div class="global-intel-header">
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Total Observations</span>
+              <span class="intel-stat-value total-trades">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Total Patterns</span>
+              <span class="intel-stat-value total-setups">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Verified Patterns</span>
+              <span class="intel-stat-value verified-setups" style="color: var(--color-success);">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Total Hypotheses</span>
+              <span class="intel-stat-value total-hypotheses">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Verified Hypotheses</span>
+              <span class="intel-stat-value verified-hypotheses" style="color: var(--color-success);">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Current Version</span>
+              <span class="intel-stat-value current-version" style="color: var(--color-primary);">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Avg Expectancy</span>
+              <span class="intel-stat-value avg-expectancy">--</span>
+            </div>
+          </div>
+
+          <!-- Playbook Filters -->
+          <div class="card playbook-filters-card">
+            <div class="playbook-filters-grid">
+              <div class="form-group search-group" style="margin-bottom: 0;">
+                <label class="form-label" for="playbook-search">Search Knowledge Base</label>
+                <input class="form-control" type="text" id="playbook-search" placeholder="Type pattern name or description keywords...">
+              </div>
+              <div class="filter-group">
+                <span class="form-label">Status Filter</span>
+                <div class="filter-buttons" id="playbook-status-filters">
+                  <button class="btn btn-filter active" data-status="all">All</button>
+                  <button class="btn btn-filter" data-status="draft">Draft</button>
+                  <button class="btn btn-filter" data-status="candidate">Candidate</button>
+                  <button class="btn btn-filter" data-status="verified">Verified</button>
+                </div>
+              </div>
+              <div class="filter-group">
+                <span class="form-label">Confidence Filter</span>
+                <div class="filter-buttons" id="playbook-conf-filters">
+                  <button class="btn btn-filter active" data-conf="all">All</button>
+                  <button class="btn btn-filter" data-conf="low">Low</button>
+                  <button class="btn btn-filter" data-conf="medium">Med</button>
+                  <button class="btn btn-filter" data-conf="high">High</button>
+                  <button class="btn btn-filter" data-conf="very high">V. High</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skeleton Loader -->
+          <div class="playbook-skeleton" id="playbook-skeleton" style="display: none;">
+            <div class="skeleton-card" style="height: 120px; margin-bottom: 16px;"></div>
+            <div class="skeleton-card" style="height: 120px; margin-bottom: 16px;"></div>
+            <div class="skeleton-card" style="height: 120px; margin-bottom: 16px;"></div>
+          </div>
+
+          <!-- Playbook Setups List -->
+          <div class="playbook-list" id="playbook-list"></div>
+
+          <!-- Empty State -->
+          <div class="placeholder-container" id="playbook-empty-state" style="display: none;">
+            <span class="placeholder-icon">📚</span>
+            <h2 class="placeholder-title">No Patterns Match Filters</h2>
+            <p class="placeholder-text">Try adjusting your search keywords or filter toggles to browse the knowledge base.</p>
+          </div>
+        </section>
+
+        <!-- 4. Research Center Page View -->
+        <section class="page-view" id="hypotheses-view">
+          <!-- Global Intelligence Header -->
+          <div class="global-intel-header">
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Total Observations</span>
+              <span class="intel-stat-value total-trades">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Total Patterns</span>
+              <span class="intel-stat-value total-setups">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Verified Patterns</span>
+              <span class="intel-stat-value verified-setups" style="color: var(--color-success);">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Total Hypotheses</span>
+              <span class="intel-stat-value total-hypotheses">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Verified Hypotheses</span>
+              <span class="intel-stat-value verified-hypotheses" style="color: var(--color-success);">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Current Version</span>
+              <span class="intel-stat-value current-version" style="color: var(--color-primary);">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Avg Expectancy</span>
+              <span class="intel-stat-value avg-expectancy">--</span>
+            </div>
+          </div>
+
+          <!-- Kanban & Submissions Layout -->
+          <div class="hypotheses-layout-grid">
+            
+            <!-- Left Panel: Ingest Observations -->
+            <div class="form-panel research-panel">
+              <div class="form-header">
+                <h3>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-primary);">
+                    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+                    <path d="M9 18h6"/>
+                    <path d="M10 22h4"/>
+                  </svg>
+                  Observation Ingestion
+                </h3>
+              </div>
+              
+              <form id="hypothesis-ingestion-form">
+                <div class="form-group">
+                  <label class="form-label" for="hypothesis-observations-input">Market Observations / Ideas</label>
+                  <textarea class="form-control" id="hypothesis-observations-input" placeholder="e.g., Noticed that breakout entries show significantly higher success rates when their specific sector has positive relative performance against the benchmark..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" id="submit-hypothesis-btn" style="width: 100%;">
+                  Submit Observation Note
+                </button>
+              </form>
+
+              <!-- Synthesis Narrative Timeline -->
+              <div class="synthesis-timeline" id="synthesis-timeline" style="display: none;">
+                <div class="synthesis-title">AI Ingestion Narrative</div>
+                <ul class="synthesis-steps">
+                  <li class="synthesis-step" id="syn-step-1">
+                    <span class="syn-dot"></span>
+                    <span class="syn-text">Observation Submitted</span>
+                  </li>
+                  <li class="synthesis-step" id="syn-step-2">
+                    <span class="syn-dot"></span>
+                    <span class="syn-text">Pattern Theme Extracted</span>
+                  </li>
+                  <li class="synthesis-step" id="syn-step-3">
+                    <span class="syn-dot"></span>
+                    <span class="syn-text">Hypothesis Generated & Formulated</span>
+                  </li>
+                  <li class="synthesis-step" id="syn-step-4">
+                    <span class="syn-dot"></span>
+                    <span class="syn-text">Thesis Committed to Database</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Right Panel: Kanban Pipeline -->
+            <div class="kanban-panel">
+              <div class="kanban-header-bar">
+                <div class="kanban-title">Research Pipeline Kanban</div>
+                <div class="kanban-filters" id="kanban-column-filters">
+                  <button class="btn btn-filter active" data-kanban-filter="all">All</button>
+                  <button class="btn btn-filter" data-kanban-filter="hypothesis">Hypotheses</button>
+                  <button class="btn btn-filter" data-kanban-filter="candidate">Candidates</button>
+                  <button class="btn btn-filter" data-kanban-filter="verified">Verified</button>
+                </div>
+              </div>
+
+              <!-- Kanban Columns -->
+              <div class="kanban-columns-grid">
+                
+                <!-- Column 1: Hypothesis -->
+                <div class="kanban-column" id="kanban-col-hypothesis">
+                  <div class="kanban-column-header">
+                    <span class="col-title">Hypothesis</span>
+                    <span class="col-badge" id="badge-count-hypothesis">0</span>
+                  </div>
+                  <div class="kanban-cards-list" id="list-hypothesis"></div>
+                </div>
+
+                <!-- Column 2: Candidate -->
+                <div class="kanban-column" id="kanban-col-candidate">
+                  <div class="kanban-column-header">
+                    <span class="col-title">Candidate</span>
+                    <span class="col-badge" id="badge-count-candidate">0</span>
+                  </div>
+                  <div class="kanban-cards-list" id="list-candidate"></div>
+                </div>
+
+                <!-- Column 3: Verified -->
+                <div class="kanban-column" id="kanban-col-verified">
+                  <div class="kanban-column-header">
+                    <span class="col-title">Verified</span>
+                    <span class="col-badge" id="badge-count-verified">0</span>
+                  </div>
+                  <div class="kanban-cards-list" id="list-verified"></div>
+                </div>
+
+              </div>
+
+              <!-- Empty state (within Kanban) -->
+              <div class="placeholder-container" id="kanban-empty-state" style="display: none; padding: 20px;">
+                <span class="placeholder-icon">🧪</span>
+                <h3 class="placeholder-title">No Hypotheses Registered</h3>
+                <p class="placeholder-text">Enter market observations to seed hypotheses.</p>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 5. Knowledge Evolution Page View -->
+        <section class="page-view" id="evolution-view">
+          <!-- Global Intelligence Header -->
+          <div class="global-intel-header">
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Total Observations</span>
+              <span class="intel-stat-value total-trades">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Total Patterns</span>
+              <span class="intel-stat-value total-setups">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Verified Patterns</span>
+              <span class="intel-stat-value verified-setups" style="color: var(--color-success);">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Total Hypotheses</span>
+              <span class="intel-stat-value total-hypotheses">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Verified Hypotheses</span>
+              <span class="intel-stat-value verified-hypotheses" style="color: var(--color-success);">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Current Version</span>
+              <span class="intel-stat-value current-version" style="color: var(--color-primary);">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Avg Expectancy</span>
+              <span class="intel-stat-value avg-expectancy">--</span>
+            </div>
+          </div>
+
+          <!-- Growth Metrics Header Bar -->
+          <div class="card growth-metrics-card">
+            <div class="card-title" style="margin-bottom: 12px;">Knowledge Version Growth Metrics</div>
+            <div class="growth-metrics-grid">
+              <div class="growth-metric-item">
+                <span class="growth-metric-label">Total Releases</span>
+                <span class="growth-metric-value" id="evo-metric-releases">0</span>
+              </div>
+              <div class="growth-metric-item">
+                <span class="growth-metric-label">Pattern Promotions</span>
+                <span class="growth-metric-value" id="evo-metric-promotions">0</span>
+              </div>
+              <div class="growth-metric-item">
+                <span class="growth-metric-label">New Patterns Tracked</span>
+                <span class="growth-metric-value" id="evo-metric-additions">0</span>
+              </div>
+              <div class="growth-metric-item">
+                <span class="growth-metric-label">Verified Patterns Added</span>
+                <span class="growth-metric-value" id="evo-metric-verified">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chronological Timeline Log -->
+          <div class="evolution-timeline-container" id="evolution-timeline-container">
+            <div class="timeline-trail"></div>
+            <div class="timeline-nodes-list" id="timeline-nodes-list"></div>
+          </div>
+
+          <!-- Empty State -->
+          <div class="placeholder-container" id="evolution-empty-state" style="display: none;">
+            <span class="placeholder-icon">📈</span>
+            <h2 class="placeholder-title">No Version History Available</h2>
+            <p class="placeholder-text">Changelogs will populate as the knowledge base rules evolve over time.</p>
+          </div>
+        </section>
+
+        <!-- 7. Continuous Improvement Page View -->
+        <section class="page-view" id="practice-view">
+          <!-- Global Intelligence Header -->
+          <div class="global-intel-header">
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Total Observations</span>
+              <span class="intel-stat-value total-trades">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Total Patterns</span>
+              <span class="intel-stat-value total-setups">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Verified Patterns</span>
+              <span class="intel-stat-value verified-setups" style="color: var(--color-success);">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Total Hypotheses</span>
+              <span class="intel-stat-value total-hypotheses">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Verified Hypotheses</span>
+              <span class="intel-stat-value verified-hypotheses" style="color: var(--color-success);">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Current Version</span>
+              <span class="intel-stat-value current-version" style="color: var(--color-primary);">--</span>
+            </div>
+            <div class="intel-stat-card">
+              <span class="intel-stat-label">Avg Expectancy</span>
+              <span class="intel-stat-value avg-expectancy">--</span>
+            </div>
+          </div>
+
+          <!-- Coaching Panel Alert Warning Banner -->
+          <div class="coaching-alert-card" id="practice-coaching-banner">
+            <div class="coaching-alert-header">
+              <span class="coaching-alert-badge">Decision Intelligence Warning</span>
+              <span class="coaching-alert-cost" id="coaching-cost-display">Cost: --R expectancy</span>
+            </div>
+            <div class="coaching-alert-title" id="coaching-warning-title">No significant execution risks detected.</div>
+            <div class="coaching-alert-body" id="coaching-warning-body">Great job! The system has not flagged any profitable pattern execution risks in your observation history. Maintain discipline to prevent risks.</div>
+          </div>
+
+          <!-- Main Layout Split -->
+          <div class="practice-dashboard-grid" id="practice-dashboard-grid">
+            
+            <!-- Left Column: Recommended Active Training Drills -->
+            <div class="drills-section">
+              <div class="drills-header">
+                <h3>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-warning);">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                  </svg>
+                  Continuous Improvement Drills
+                </h3>
+              </div>
+              <div class="drills-cards-list" id="drills-cards-list"></div>
+            </div>
+
+            <!-- Right Column: Mistakes & Cost Analysis Details -->
+            <div class="mistakes-section">
+              
+              <!-- Mistake Frequency Distribution Card -->
+              <div class="card mistake-frequency-card">
+                <div class="card-title">Risk Frequency Distribution</div>
+                <div class="frequency-list" id="mistake-frequency-list"></div>
+              </div>
+
+              <!-- Cost Analysis Detail Card -->
+              <div class="card cost-analysis-card">
+                <div class="card-title">Cost Analysis & Priority Details</div>
+                <div class="cost-stats">
+                  <div class="cost-stat-item">
+                    <span class="cost-stat-label">Highest Risk Pattern</span>
+                    <span class="cost-stat-value error" id="costly-mistake-name">None</span>
+                  </div>
+                  <div class="cost-stat-item">
+                    <span class="cost-stat-label">Risk Pattern Expectancy</span>
+                    <span class="cost-stat-value" id="costly-mistake-expectancy">0.00R</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Empty State (fallback when no data available) -->
+          <div class="placeholder-container" id="practice-empty-state" style="display: none;">
+            <span class="placeholder-icon">🎯</span>
+            <h2 class="placeholder-title">Continuous Improvement Data Empty</h2>
+            <p class="placeholder-text">Continuous improvement drills will dynamically formulate when risks are identified in observation logs.</p>
+          </div>
+        </section>
+
+        <!-- 6. Settings Page View -->
+        <section class="page-view" id="settings-view">
+          <div class="settings-layout">
+            <div class="card">
+              <div class="card-title">Threshold and API Configurations</div>
+              <form id="settings-form">
+                <div class="form-group">
+                  <label class="form-label" for="setting-simulation-mode">Simulation Mode (Bypass LLM calls with Seeded Answers)</label>
+                  <select class="form-control" id="setting-simulation-mode">
+                    <option value="true">True (Offline / Sandbox)</option>
+                    <option value="false">False (Live Gemini API)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setting-llm-provider">LLM Service Provider</label>
+                  <select class="form-control" id="setting-llm-provider">
+                    <option value="gemini">Google Gemini</option>
+                    <option value="openai">OpenAI (GPT)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setting-candidate-threshold">Candidate Occurrences Threshold</label>
+                  <input class="form-control" type="number" id="setting-candidate-threshold" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setting-verified-threshold">Verified Occurrences Threshold</label>
+                  <input class="form-control" type="number" id="setting-verified-threshold" required>
+                </div>
+                <button type="submit" class="btn btn-primary" id="save-settings-btn">Save Configurations</button>
+              </form>
+            </div>
+            
+            <div class="card" style="border-color: var(--color-error); margin-bottom: 0;">
+              <div class="card-title" style="color: var(--color-error);">Database Maintenance</div>
+              <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px;">
+                Reset all records (observations, knowledge base, hypotheses, version logs) back to seed baseline.
+              </p>
+              <button class="btn btn-danger" id="reset-db-btn">Reset Database System</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Entry Script for Router and State Initialization -->
+  <script type="module">
+    import { appState } from "./js/state.js";
+    import { router } from "./js/router.js";
+    import "./js/dashboard.js";
+    import "./js/trade_pipeline.js";
+    import "./js/playbook.js";
+    import "./js/evolution.js";
+    import "./js/hypotheses.js";
+    import "./js/practice.js";
+    import "./js/settings.js";
+
+    // 1. Title Sync Listener
+    const viewTitles = {
+      dashboard: "Dashboard Summary",
+      trades: "Ingest Observation & Pipeline Logs",
+      playbook: "Knowledge Base",
+      hypotheses: "Research Center",
+      evolution: "Knowledge Evolution Log",
+      practice: "Continuous Improvement & Coaching",
+      settings: "System Configurations"
+    };
+
+    appState.subscribe("currentView", (newView) => {
+      document.getElementById("view-title").textContent = viewTitles[newView] || "Dashboard";
+    });
+
+    // 2. Error Banner Listeners
+    const errorBanner = document.getElementById("error-banner");
+    const errorText = document.getElementById("error-text");
+    const closeErrorBtn = document.getElementById("close-error-btn");
+
+    appState.subscribe("errorMessage", (message) => {
+      if (message) {
+        errorText.textContent = message;
+        errorBanner.style.display = "flex";
+      } else {
+        errorBanner.style.display = "none";
+      }
+    });
+
+    closeErrorBtn.addEventListener("click", () => {
+      appState.set("errorMessage", null);
+    });
+
+    // 3. Initialize SPA Router
+    document.addEventListener("DOMContentLoaded", () => {
+      router.init();
+    });
+  </script>
+</body>
+</html>

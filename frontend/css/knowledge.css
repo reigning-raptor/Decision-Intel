@@ -1,0 +1,963 @@
+/* Stylesheet for Knowledge Intelligence Modules - Phase 4 */
+
+/* 1. Global Intelligence Summary Header */
+.global-intel-header {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.intel-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 8px;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.intel-stat-card:last-child {
+  border-right: none;
+}
+
+@media (max-width: 768px) {
+  .intel-stat-card {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 8px;
+  }
+  .intel-stat-card:last-child {
+    border-bottom: none;
+  }
+}
+
+.intel-stat-label {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.intel-stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+/* 2. Playbook Library page-specific rules */
+.playbook-filters-card {
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.playbook-filters-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1.5fr;
+  gap: 20px;
+  align-items: flex-end;
+}
+
+@media (max-width: 900px) {
+  .playbook-filters-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btn-filter {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-filter:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  color: var(--text-primary);
+}
+
+.btn-filter.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--text-primary);
+}
+
+/* Playbook Setup List & Cards */
+.playbook-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.playbook-setup-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all var(--transition-normal);
+}
+
+.playbook-setup-card:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+.playbook-setup-card.verified {
+  border-left: 4px solid var(--color-success);
+}
+
+.playbook-setup-card.candidate {
+  border-left: 4px solid var(--color-warning);
+}
+
+.playbook-setup-card.draft {
+  border-left: 4px solid var(--text-muted);
+}
+
+.playbook-card-header {
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.playbook-card-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.playbook-setup-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+/* Custom pills */
+.badge-status {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.badge-status.draft {
+  background-color: rgba(100, 116, 139, 0.1);
+  border: 1px solid var(--text-muted);
+  color: var(--text-secondary);
+}
+
+.badge-status.candidate {
+  background-color: rgba(245, 158, 11, 0.1);
+  border: 1px solid var(--color-warning);
+  color: var(--color-warning);
+}
+
+.badge-status.verified {
+  background-color: rgba(16, 185, 129, 0.1);
+  border: 1px solid var(--color-success);
+  color: var(--color-success);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.15);
+}
+
+.badge-conf {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: var(--weight-semibold);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.badge-conf.very-high { color: var(--color-success); }
+.badge-conf.high { color: var(--color-primary); }
+.badge-conf.medium { color: var(--color-warning); }
+.badge-conf.low { color: var(--text-muted); }
+
+.playbook-card-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.playbook-quick-metrics {
+  display: flex;
+  gap: 16px;
+}
+
+.quick-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.quick-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.quick-val {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: var(--weight-bold);
+}
+
+.quick-val.green {
+  color: var(--color-success);
+}
+
+/* Card details sliding expansion styling */
+.playbook-card-body {
+  padding: 20px;
+  border-top: 1px solid var(--border-color);
+  background-color: rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: slideDown 0.25s ease-out;
+}
+
+.playbook-card-collapsed .playbook-card-body {
+  display: none !important;
+}
+
+.playbook-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.rules-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.rules-list li {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  position: relative;
+  padding-left: 14px;
+  line-height: 1.4;
+}
+
+.rules-list li::before {
+  content: '➔';
+  font-size: 0.7rem;
+  color: var(--color-primary);
+  position: absolute;
+  left: 0;
+  top: 2px;
+}
+
+.examples-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.example-tag {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* 3. Evolution Timeline Log */
+.growth-metrics-card {
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.growth-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+.growth-metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.growth-metric-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.growth-metric-value {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+/* Vertical timeline trace styling */
+.evolution-timeline-container {
+  position: relative;
+  padding-left: 32px;
+  margin-top: 16px;
+}
+
+.timeline-trail {
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background-color: var(--border-color);
+  z-index: 1;
+}
+
+.timeline-nodes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.timeline-node {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  z-index: 2;
+  transition: all var(--transition-fast);
+}
+
+.timeline-node:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateX(4px);
+}
+
+/* Circle marker for timeline node */
+.timeline-marker {
+  position: absolute;
+  left: -27px;
+  top: 24px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--bg-primary);
+  border: 2px solid var(--color-primary);
+  z-index: 3;
+}
+
+.timeline-node:hover .timeline-marker {
+  background-color: var(--color-primary);
+  box-shadow: 0 0 8px var(--color-primary);
+}
+
+.timeline-node-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.timeline-node-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.timeline-version-tag {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: var(--weight-bold);
+  background-color: rgba(59, 130, 246, 0.15);
+  color: var(--color-primary);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.timeline-title-txt {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+.timeline-date {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.timeline-node-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.timeline-changes-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.timeline-changes-list li {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  position: relative;
+  padding-left: 14px;
+}
+
+.timeline-changes-list li::before {
+  content: '•';
+  color: var(--color-success);
+  font-weight: var(--weight-bold);
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.timeline-rationale-box {
+  background-color: rgba(255, 255, 255, 0.02);
+  border-left: 2px solid var(--border-color);
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.timeline-evidence-box {
+  background-color: #05070f;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #a5b4fc;
+}
+
+/* 4. Research Center Pipeline */
+.hypotheses-layout-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.9fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .hypotheses-layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.research-panel {
+  box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.2);
+}
+
+/* Ingestion narrative styles */
+.synthesis-timeline {
+  border-top: 1px solid var(--border-color);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.synthesis-title {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: var(--weight-bold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.synthesis-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.synthesis-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.synthesis-step.active {
+  color: var(--color-primary);
+  font-weight: var(--weight-medium);
+}
+
+.synthesis-step.completed {
+  color: var(--color-success);
+}
+
+.syn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--border-color);
+  transition: all var(--transition-fast);
+}
+
+.active .syn-dot {
+  background-color: var(--color-primary);
+  box-shadow: 0 0 6px var(--color-primary);
+  animation: pulse-ring 1.25s infinite;
+}
+
+.completed .syn-dot {
+  background-color: var(--color-success);
+}
+
+.syn-text {
+  transition: color var(--transition-fast);
+}
+
+/* Kanban Board Layout */
+.kanban-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kanban-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (max-width: 600px) {
+  .kanban-header-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+.kanban-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+.kanban-columns-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .kanban-columns-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kanban-column {
+  background-color: rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kanban-column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.col-title {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: var(--weight-bold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.col-badge {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.kanban-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  max-height: 450px;
+}
+
+/* Kanban Card */
+.kanban-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all var(--transition-fast);
+}
+
+.kanban-card:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.kanban-card-theme {
+  font-size: 0.7rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  align-self: flex-start;
+}
+
+.kanban-card-text {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.kanban-card-obs {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  padding-top: 6px;
+  font-style: italic;
+}
+
+.kanban-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* 5. Continuous Improvement & Coaching */
+.coaching-alert-card {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.06), rgba(239, 68, 68, 0.06));
+  border: 1.5px solid rgba(245, 158, 11, 0.3);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.2);
+}
+
+.coaching-alert-card.warning-active {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(245, 158, 11, 0.03));
+  animation: border-pulse-glow 3s infinite alternate;
+}
+
+@keyframes border-pulse-glow {
+  0% { border-color: rgba(239, 68, 68, 0.3); }
+  100% { border-color: rgba(239, 68, 68, 0.6); }
+}
+
+.coaching-alert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.coaching-alert-badge {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  color: var(--color-warning);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.coaching-alert-card.warning-active .coaching-alert-badge {
+  color: var(--color-error);
+}
+
+.coaching-alert-cost {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+}
+
+.coaching-alert-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+.coaching-alert-body {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.practice-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .practice-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.drills-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.drills-header h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drills-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Drill Card */
+.drill-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all var(--transition-fast);
+}
+
+.drill-card:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.drill-card.active {
+  border-color: var(--color-warning);
+  background-color: rgba(245, 158, 11, 0.01);
+}
+
+.drill-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drill-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+.drill-priority {
+  font-size: 0.7rem;
+  font-weight: var(--weight-bold);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.drill-priority.high {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--color-error);
+}
+
+.drill-priority.medium {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: var(--color-warning);
+}
+
+.drill-description {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.drill-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 10px;
+}
+
+.drill-target {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.drill-target strong {
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.btn-drill-start {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  border-radius: 4px;
+}
+
+.btn-drill-start.active {
+  background-color: rgba(245, 158, 11, 0.1);
+  border: 1px solid var(--color-warning);
+  color: var(--color-warning);
+  cursor: default;
+}
+
+/* Mistakes frequency layout */
+.frequency-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.frequency-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.frequency-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+
+.freq-name {
+  color: var(--text-secondary);
+  font-weight: var(--weight-medium);
+}
+
+.freq-val {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  font-weight: var(--weight-bold);
+}
+
+.freq-bar-track {
+  height: 4px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.freq-bar-fill {
+  height: 100%;
+  background-color: var(--color-error);
+  border-radius: 2px;
+}
+
+.cost-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cost-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cost-stat-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.cost-stat-value {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+.cost-stat-value.error {
+  color: var(--color-error);
+}
+
+/* Settings view specific layout */
+.settings-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}

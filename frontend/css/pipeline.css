@@ -1,0 +1,660 @@
+/* Workstation layout for Phase 3 Log Trade & Agent Pipeline */
+
+.pipeline-workstation {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  animation: fadeIn var(--transition-normal);
+}
+
+.pipeline-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.9fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .pipeline-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Ingestion Form Panel */
+.form-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.2);
+}
+
+.form-header {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+  margin-bottom: 8px;
+}
+
+.form-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.char-counter-container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.char-counter-text {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.char-counter-text.warning {
+  color: var(--color-warning);
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.form-actions button {
+  flex: 1;
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.btn:disabled, .form-control:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Pipeline Status Header */
+.pipeline-header {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pipeline-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pipeline-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pipeline-status-badge {
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.pipeline-status-badge.idle {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.pipeline-status-badge.running {
+  background-color: rgba(59, 130, 246, 0.1);
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  animation: pulse-glow 1.5s infinite alternate;
+}
+
+.pipeline-status-badge.success {
+  background-color: rgba(16, 185, 129, 0.1);
+  border: 1px solid var(--color-success);
+  color: var(--color-success);
+}
+
+.pipeline-status-badge.error {
+  background-color: rgba(239, 110, 110, 0.1);
+  border: 1px solid var(--color-error);
+  color: var(--color-error);
+}
+
+.pipeline-progress-track {
+  height: 6px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.pipeline-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-success));
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Agent Step Cards Grid */
+.agent-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.agent-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px 20px;
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+
+/* Agent Card State Stylings */
+.agent-card.waiting {
+  opacity: 0.6;
+  border-style: dashed;
+}
+
+.agent-card.running {
+  opacity: 1;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 12px -2px rgba(59, 130, 246, 0.25);
+  transform: translateY(-2px);
+}
+
+.agent-card.success {
+  opacity: 1;
+  border-color: rgba(16, 185, 129, 0.5);
+  background-color: rgba(16, 185, 129, 0.02);
+}
+
+.agent-card.error {
+  opacity: 1;
+  border-color: var(--color-error);
+  background-color: rgba(239, 68, 68, 0.02);
+}
+
+.agent-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.agent-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.agent-indicator {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: var(--weight-bold);
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.waiting .agent-indicator {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.running .agent-indicator {
+  background-color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  color: var(--text-primary);
+  animation: pulse-ring 1.25s infinite;
+}
+
+.success .agent-indicator {
+  background-color: var(--color-success);
+  border: 1px solid var(--color-success);
+  color: var(--text-primary);
+}
+
+.error .agent-indicator {
+  background-color: var(--color-error);
+  border: 1px solid var(--color-error);
+  color: var(--text-primary);
+}
+
+.agent-name-role {
+  display: flex;
+  flex-direction: column;
+}
+
+.agent-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+.agent-role {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.agent-meta-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.agent-duration {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.agent-state-txt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+}
+
+.waiting .agent-state-txt { color: var(--text-muted); }
+.running .agent-state-txt { color: var(--color-primary); }
+.success .agent-state-txt { color: var(--color-success); }
+.error .agent-state-txt { color: var(--color-error); }
+
+.agent-card-details {
+  border-top: 1px solid var(--border-color);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: slideDown 0.25s ease-out;
+}
+
+/* Nested Detail Metrics Grid */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.detail-value {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+.detail-value.highlight {
+  color: var(--color-primary);
+}
+
+.detail-value.success {
+  color: var(--color-success);
+}
+
+.detail-value.warning {
+  color: var(--color-warning);
+}
+
+/* Monospace text visualization block for confidence bar */
+.confidence-bar-visual {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  color: var(--color-primary);
+}
+
+.confidence-bar-visual.success {
+  color: var(--color-success);
+}
+
+.confidence-bar-visual.warning {
+  color: var(--color-warning);
+}
+
+/* Bottom Split Layout */
+.pipeline-bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 16px;
+}
+
+@media (max-width: 1100px) {
+  .pipeline-bottom-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Console logs terminal block styling */
+.terminal-card {
+  display: flex;
+  flex-direction: column;
+  max-height: 380px;
+}
+
+.terminal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #0c111d;
+  border: 1px solid var(--border-color);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  padding: 10px 16px;
+}
+
+.terminal-title {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.terminal-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.terminal-dot.red { background-color: #ff5f56; }
+.terminal-dot.yellow { background-color: #ffbd2e; }
+.terminal-dot.green { background-color: #27c93f; }
+
+.terminal-body {
+  background-color: #05070f;
+  border: 1px solid var(--border-color);
+  border-radius: 0 0 8px 8px;
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #a5b4fc; /* Lavender blue color */
+  overflow-y: auto;
+  flex-grow: 1;
+  max-height: 300px;
+  min-height: 200px;
+}
+
+.terminal-line {
+  margin-bottom: 6px;
+  word-break: break-all;
+}
+
+.terminal-line.timestamp {
+  color: var(--text-muted);
+}
+
+.terminal-line.success {
+  color: var(--color-success);
+}
+
+.terminal-line.error {
+  color: var(--color-error);
+}
+
+.terminal-line.info {
+  color: var(--color-primary);
+}
+
+/* Playbook Impact Table Card styling */
+.impact-table-container {
+  overflow-x: auto;
+  margin-top: 8px;
+}
+
+.impact-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.impact-table th {
+  border-bottom: 1px solid var(--border-color);
+  padding: 10px 12px;
+  color: var(--text-secondary);
+  font-weight: var(--weight-semibold);
+  font-family: var(--font-display);
+}
+
+.impact-table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 12px;
+  color: var(--text-primary);
+}
+
+.impact-table tr:last-child td {
+  border-bottom: none;
+}
+
+.change-arrow {
+  margin: 0 6px;
+  color: var(--text-muted);
+  font-weight: var(--weight-light);
+}
+
+.impact-value-old {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.impact-value-new {
+  font-weight: var(--weight-bold);
+}
+
+.impact-value-new.promoted {
+  color: var(--color-success);
+}
+
+.impact-value-new.bumped {
+  color: var(--color-primary);
+}
+
+/* Collapse details animation */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 300px;
+  }
+}
+
+/* Ring pulse animation for running state indicator */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+/* Glow pulse animation for running status badge */
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 4px rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+    border-color: rgba(59, 130, 246, 1);
+  }
+}
+
+/* Collapse icon toggle */
+.arrow-toggle {
+  transition: transform var(--transition-fast);
+  color: var(--text-muted);
+}
+
+.agent-card-header:hover .arrow-toggle {
+  color: var(--text-primary);
+}
+
+.agent-card.collapsed .agent-card-details {
+  display: none !important;
+}
+
+.agent-card.collapsed .arrow-toggle {
+  transform: rotate(-90deg);
+}
+
+/* Completion summary card */
+.completion-summary-card {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(59, 130, 246, 0.05));
+  border: 1.5px solid rgba(16, 185, 129, 0.3);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25);
+  animation: pulse-success-glow 4s infinite alternate;
+}
+
+@keyframes pulse-success-glow {
+  0% {
+    box-shadow: 0 4px 15px -3px rgba(16, 185, 129, 0.1);
+  }
+  100% {
+    box-shadow: 0 4px 25px -3px rgba(16, 185, 129, 0.2);
+  }
+}
+
+.completion-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.completion-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(16, 185, 129, 0.2);
+  color: var(--color-success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.completion-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+.completion-body {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.completion-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.completion-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.completion-detail-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.completion-detail-value {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+.completion-detail-value.highlight-green {
+  color: var(--color-success);
+}
+
+.completion-detail-value.highlight-blue {
+  color: var(--color-primary);
+}

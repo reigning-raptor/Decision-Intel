@@ -1,0 +1,229 @@
+[
+    {
+        "trade_id": "trade_01",
+        "setup_type": "Momentum Continuation",
+        "market_structure": "Strong Positive Trend",
+        "setup_signals": [
+            "Positive Signal",
+            "Support Bounce",
+            "Second Entry"
+        ],
+        "execution_r_multiple": 2.0,
+        "is_win": true,
+        "strengths": [
+            "Excellent patience waiting for the second leg",
+            "Placed stop strictly 1 tick below signal bar"
+        ],
+        "weaknesses": [],
+        "mistakes": [],
+        "lessons_learned": [
+            "Momentum continuation setups have high follow-through in strong positive trends"
+        ],
+        "confidence_score": 90.0
+    },
+    {
+        "trade_id": "trade_02",
+        "setup_type": "Momentum Continuation",
+        "market_structure": "Strong Positive Trend",
+        "setup_signals": [
+            "Support Bounce",
+            "Positive Signal"
+        ],
+        "execution_r_multiple": 2.5,
+        "is_win": true,
+        "strengths": [
+            "Entered on signal bar high",
+            "Kept stop wide"
+        ],
+        "weaknesses": [],
+        "mistakes": [],
+        "lessons_learned": [
+            "Support levels act as strong dynamic barriers during positive trends"
+        ],
+        "confidence_score": 92.0
+    },
+    {
+        "trade_id": "trade_03",
+        "setup_type": "Momentum Continuation",
+        "market_structure": "Transitional Environment",
+        "setup_signals": [
+            "Support Bounce"
+        ],
+        "execution_r_multiple": -1.0,
+        "is_win": false,
+        "strengths": [
+            "Followed rules"
+        ],
+        "weaknesses": [
+            "Entered on weak signal bar"
+        ],
+        "mistakes": [
+            "None"
+        ],
+        "lessons_learned": [
+            "Avoid continuation setups if signal bar has a large upper tail"
+        ],
+        "confidence_score": 65.0
+    },
+    {
+        "trade_id": "trade_04",
+        "setup_type": "Momentum Continuation",
+        "market_structure": "Strong Positive Trend",
+        "setup_signals": [
+            "Support Bounce",
+            "Second Entry"
+        ],
+        "execution_r_multiple": 1.5,
+        "is_win": true,
+        "strengths": [
+            "Great execution on close of signal bar"
+        ],
+        "weaknesses": [],
+        "mistakes": [],
+        "lessons_learned": [
+            "Consistent execution brings consistent statistics"
+        ],
+        "confidence_score": 88.0
+    },
+    {
+        "trade_id": "trade_05",
+        "setup_type": "Momentum Continuation",
+        "market_structure": "Strong Positive Trend",
+        "setup_signals": [
+            "Support Bounce"
+        ],
+        "execution_r_multiple": 2.0,
+        "is_win": true,
+        "strengths": [
+            "Held target to 2R"
+        ],
+        "weaknesses": [],
+        "mistakes": [],
+        "lessons_learned": [
+            "Letting winning continuation patterns run builds expectancy"
+        ],
+        "confidence_score": 90.0
+    },
+    {
+        "trade_id": "trade_06",
+        "setup_type": "Trend Reversal",
+        "market_structure": "Stable Range",
+        "setup_signals": [
+            "Second Entry",
+            "Negative Signal"
+        ],
+        "execution_r_multiple": 1.8,
+        "is_win": true,
+        "strengths": [
+            "Identified stable range correctly"
+        ],
+        "weaknesses": [],
+        "mistakes": [],
+        "lessons_learned": [
+            "Trend reversal setups work best near the boundary of stable ranges"
+        ],
+        "confidence_score": 78.0
+    },
+    {
+        "trade_id": "trade_07",
+        "setup_type": "Trend Reversal",
+        "market_structure": "Stable Range",
+        "setup_signals": [
+            "Double Top",
+            "Negative Signal"
+        ],
+        "execution_r_multiple": 1.5,
+        "is_win": true,
+        "strengths": [
+            "Great patient execution at range high"
+        ],
+        "weaknesses": [],
+        "mistakes": [],
+        "lessons_learned": [
+            "Wait for double top confirmation before reversing in stable ranges"
+        ],
+        "confidence_score": 80.0
+    },
+    {
+        "trade_id": "trade_08",
+        "setup_type": "Trend Reversal",
+        "market_structure": "Strong Positive Trend",
+        "setup_signals": [
+            "Second Entry"
+        ],
+        "execution_r_multiple": -1.2,
+        "is_win": false,
+        "strengths": [
+            "Rules followed for entry"
+        ],
+        "weaknesses": [
+            "Reversed against a strong positive breakout"
+        ],
+        "mistakes": [
+            "Reversed against strong positive trend breakout"
+        ],
+        "lessons_learned": [
+            "Never reverse against a strong positive trend; wait for stable range transition"
+        ],
+        "confidence_score": 45.0
+    },
+    {
+        "trade_id": "trade_09",
+        "setup_type": "Consolidation Breakout",
+        "market_structure": "Transitional Environment",
+        "setup_signals": [
+            "Three push pullback",
+            "Positive Signal"
+        ],
+        "execution_r_multiple": 3.0,
+        "is_win": true,
+        "strengths": [
+            "Caught a massive reversal at support"
+        ],
+        "weaknesses": [],
+        "mistakes": [],
+        "lessons_learned": [
+            "Consolidation breakout patterns offer outstanding risk-reward multiples"
+        ],
+        "confidence_score": 82.0
+    },
+    {
+        "trade_id": "trade_10",
+        "setup_type": "Support Confirmation",
+        "market_structure": "Stable Range",
+        "setup_signals": [
+            "Prior High Test",
+            "Negative Signal"
+        ],
+        "execution_r_multiple": 1.2,
+        "is_win": true,
+        "strengths": [
+            "Entered exactly at support confirmation point"
+        ],
+        "weaknesses": [],
+        "mistakes": [],
+        "lessons_learned": [
+            "Support confirmation setups are reliable with tight stop options"
+        ],
+        "confidence_score": 75.0
+    },
+    {
+        "trade_id": "trade_4b2d447e",
+        "setup_type": "Momentum Continuation",
+        "market_structure": "Unknown Structure",
+        "setup_signals": [
+            "Second Entry"
+        ],
+        "execution_r_multiple": 2.0,
+        "is_win": true,
+        "strengths": [
+            "Waited for signal bar to close"
+        ],
+        "weaknesses": [],
+        "mistakes": [],
+        "lessons_learned": [
+            "Followed plan on Momentum Continuation setup in Unknown Structure structure."
+        ],
+        "confidence_score": 80.0
+    }
+]

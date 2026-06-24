@@ -1,0 +1,209 @@
+/* Page-specific styling rules */
+
+/* Dashboard Layout Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.dashboard-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.chart-card {
+  margin-bottom: 0px !important; /* Managed by col gap */
+}
+
+.chart-container {
+  position: relative;
+  height: 260px;
+  width: 100%;
+}
+
+.feed-card {
+  height: 100%;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0px !important;
+}
+
+/* Activity Feed Items */
+.feed-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  flex-grow: 1;
+  padding-right: 4px;
+}
+
+.feed-item {
+  border-left: 2px solid var(--border-color);
+  padding-left: 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color var(--transition-fast);
+}
+
+.feed-item:hover {
+  border-left-color: var(--color-primary);
+}
+
+.feed-item::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background-color: var(--border-color);
+  border-radius: 50%;
+  position: absolute;
+  left: -5px;
+  top: 6px;
+  transition: background-color var(--transition-fast);
+}
+
+.feed-item:hover::before {
+  background-color: var(--color-primary);
+}
+
+.feed-time {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.feed-text {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.feed-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 250px;
+  text-align: center;
+  color: var(--text-muted);
+  gap: 8px;
+}
+
+.feed-empty-state span {
+  font-size: 2rem;
+}
+
+/* Error Container Dashboard */
+.dashboard-error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  text-align: center;
+  background-color: rgba(239, 68, 68, 0.05);
+  border: 1px dashed var(--color-error);
+  border-radius: 12px;
+  padding: 40px;
+}
+
+.error-msg-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.dashboard-error-container h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.dashboard-error-container p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  max-width: 400px;
+  margin-bottom: 24px;
+}
+
+/* Dashboard Skeleton Loader */
+.dashboard-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.skeleton-card {
+  height: 104px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-charts {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.skeleton-chart-card {
+  height: 450px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shimmer animation for skeleton states */
+.skeleton-card::after,
+.skeleton-chart-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.03) 20%,
+    rgba(255, 255, 255, 0.07) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 1.6s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Advanced KPIs additional style styling */
+.advanced-stats {
+  margin-top: -8px; /* Slightly closer link */
+  margin-bottom: 24px;
+}
+
+/* Responsive grid overrides */
+@media (max-width: 1024px) {
+  .dashboard-grid, .skeleton-charts {
+    grid-template-columns: 1fr;
+  }
+}
